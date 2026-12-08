@@ -143,7 +143,7 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
       {/* Hero Architectural Area - Clean Solid Dark Background Without Overhead Shades */}
       <section id="home" className="school-background school-background--hero relative min-h-[85vh] pt-32 pb-20 sm:pt-40 sm:pb-28 flex items-center">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-12 items-center">
             {/* Left Content (Exact Webflow Inspo Typography & CTA) */}
             <div className="lg:col-span-1 min-w-0 space-y-6">
               {/* Eyebrow with small amber dot */}
@@ -194,7 +194,7 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
             <div
               className="hero-entrance hero-entrance-visual lg:col-span-1 min-w-0 relative flex justify-center"
             >
-              <div className="sand-card-dark relative aspect-video w-full max-w-[34rem] overflow-hidden">
+              <div className="sand-card-dark relative aspect-video w-full max-w-[34rem] overflow-hidden lg:max-w-[37rem]">
                 <video
                   src="/rising-sindh-hero.mp4"
                   poster="/images/rising-sindh-hero-poster.jpg"

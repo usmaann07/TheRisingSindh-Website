@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 
@@ -144,9 +143,9 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
       {/* Hero Architectural Area - Clean Solid Dark Background Without Overhead Shades */}
       <section id="home" className="school-background school-background--hero relative min-h-[85vh] pt-32 pb-20 sm:pt-40 sm:pb-28 flex items-center">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-12 items-center">
             {/* Left Content (Exact Webflow Inspo Typography & CTA) */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-1 min-w-0 space-y-6">
               {/* Eyebrow with small amber dot */}
               <div
                 className="hero-entrance hero-entrance-eyebrow flex items-center gap-2 text-[11px] font-semibold tracking-widest text-[#d97706] uppercase"
@@ -191,23 +190,25 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
               </div>
             </div>
 
-            {/* Right Architectural Student Visual */}
+            {/* Right Hero Video */}
             <div
-              className="hero-entrance hero-entrance-visual lg:col-span-5 relative flex justify-center"
+              className="hero-entrance hero-entrance-visual lg:col-span-1 min-w-0 relative flex justify-center"
             >
-              <div className="sand-card-dark relative overflow-hidden max-w-md w-full group">
-                <Image
-                  src="/images/hero-students.jpg"
-                  alt="Students building AI prototypes in Sehwan"
-                  width={580}
-                  height={420}
-                  priority
-                  className="w-full h-auto object-cover opacity-90 group-hover:opacity-100 group-hover:scale-103 transition-all duration-500"
+              <div className="sand-card-dark relative aspect-video w-full max-w-[34rem] overflow-hidden">
+                <video
+                  src="/rising-sindh-hero.mp4"
+                  poster="/images/rising-sindh-hero-poster.jpg"
+                  width={1280}
+                  height={720}
+                  autoPlay
+                  controls
+                  loop
+                  muted
+                  playsInline
+                  preload="none"
+                  aria-label="The Rising Sindh introduction video"
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
-                <div className="absolute bottom-3 left-3 right-3 bg-black/75 backdrop-blur-md rounded-xl p-3 border border-white/10 flex items-center justify-between text-xs text-stone-300">
-                  <span>{t.proofStrip.items[3]}</span>
-                  <span className="text-[#d97706] font-mono">{t.common.sehwanSharifLabel}</span>
-                </div>
               </div>
             </div>
           </div>

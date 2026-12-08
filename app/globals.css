@@ -1109,6 +1109,12 @@ svg.site-social-icon:is(:hover, :focus-visible) {
 }
 
 @media (min-width: 1024px) {
+  .hero-video-frame {
+    width: 120%;
+    max-width: 35rem;
+    flex-shrink: 0;
+  }
+
   #the-model .teaching-pillars-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }

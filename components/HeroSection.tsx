@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 
@@ -194,23 +195,19 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
             <div
               className="hero-entrance hero-entrance-visual lg:col-span-5 relative flex justify-center"
             >
-              <div className="hero-video-frame sand-card-dark relative overflow-hidden max-w-md w-full group">
-                <video
-                  aria-label="The Rising Sindh student video"
-                  className="block w-full aspect-video object-cover"
-                  autoPlay
-                  controls
-                  height={1080}
-                  loop
-                  muted
-                  playsInline
-                  poster="/images/hero-students-video-poster.jpg"
-                  preload="none"
-                  width={1920}
-                >
-                  <source src="/videos/hero-students.mp4" type="video/mp4" />
-                  Your browser does not support HTML video.
-                </video>
+              <div className="sand-card-dark relative overflow-hidden max-w-md w-full group">
+                <Image
+                  src="/images/hero-students.jpg"
+                  alt="Students building AI prototypes in Sehwan"
+                  width={580}
+                  height={420}
+                  priority
+                  className="w-full h-auto object-cover opacity-90 group-hover:opacity-100 group-hover:scale-103 transition-all duration-500"
+                />
+                <div className="absolute bottom-3 left-3 right-3 bg-black/75 backdrop-blur-md rounded-xl p-3 border border-white/10 flex items-center justify-between text-xs text-stone-300">
+                  <span>{t.proofStrip.items[3]}</span>
+                  <span className="text-[#d97706] font-mono">{t.common.sehwanSharifLabel}</span>
+                </div>
               </div>
             </div>
           </div>

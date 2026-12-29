@@ -4,6 +4,7 @@ import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { CONTACT_EMAIL, whatsAppUrl } from "@/lib/site";
+import { closingMessage } from "@/lib/whatsapp-messages";
 import { Logo } from "@/components/Picture";
 
 export function Footer() {
@@ -17,7 +18,7 @@ export function Footer() {
             {t.closing.title}
           </h2>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <a href={whatsAppUrl()} target="_blank" rel="noopener noreferrer" className="btn-amber-arrow btn-lg">
+            <a href={whatsAppUrl(closingMessage)} target="_blank" rel="noopener noreferrer" className="btn-amber-arrow btn-lg">
               <span className="btn-text">{t.closing.whatsApp}</span>
               <span className="btn-arrow-box"><ArrowUpRight className="h-5 w-5" /></span>
             </a>

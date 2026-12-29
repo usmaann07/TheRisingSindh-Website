@@ -6,6 +6,7 @@ import { useLanguage } from "@/lib/language-context";
 import { SectionHeader } from "@/components/SectionHeader";
 import { MobileCarousel } from "@/components/MobileCarousel";
 import { whatsAppUrl } from "@/lib/site";
+import { partnerMessages } from "@/lib/whatsapp-messages";
 
 const icons = [GraduationCap, Landmark, HandHeart, Handshake, Globe, Rocket];
 
@@ -47,7 +48,7 @@ export function PartnersSection() {
                   </div>
                 </dl>
                 <a
-                  href={whatsAppUrl(`${group.name}: ${group.button}`)}
+                  href={whatsAppUrl(partnerMessages[group.id])}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-amber-arrow mt-auto self-start"

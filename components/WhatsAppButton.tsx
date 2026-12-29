@@ -4,6 +4,7 @@ import React from "react";
 import { PhoneCall } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { whatsAppUrl } from "@/lib/site";
+import { generalMessage } from "@/lib/whatsapp-messages";
 
 export function WhatsAppButton() {
   const { t } = useLanguage();
@@ -11,7 +12,7 @@ export function WhatsAppButton() {
   return (
     <div className="whatsapp-contact fixed bottom-6 end-6 z-40">
       <a
-        href={whatsAppUrl()}
+        href={whatsAppUrl(generalMessage)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t.closing.whatsApp}

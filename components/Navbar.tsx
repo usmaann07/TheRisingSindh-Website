@@ -158,7 +158,7 @@ export function Navbar() {
             </button>
 
             <div id="initiatives-menu" data-open={initiativesOpen || undefined} className="nav-dropdown absolute start-0 top-full w-72 pt-3">
-              <div className="rounded-2xl border border-white/12 bg-earth-panel p-2 shadow-2xl shadow-black/40">
+              <div className="rounded-2xl border border-white/12 bg-teal-panel p-2 shadow-2xl shadow-black/40">
                 {initiatives.map(({ id, label, sub, Icon }) => (
                   <Link
                     key={id}
@@ -219,7 +219,7 @@ export function Navbar() {
         id="mobile-navigation"
         aria-label={t.nav.initiatives}
         data-open={menuOpen || undefined}
-        className="mobile-navigation-drawer pointer-events-auto mx-auto mt-2 max-w-6xl overflow-y-auto rounded-3xl border border-white/12 bg-earth-panel p-4 text-[15px] font-medium text-white shadow-2xl xl:hidden"
+        className="mobile-navigation-drawer pointer-events-auto mx-auto mt-2 max-w-6xl overflow-y-auto rounded-3xl border border-white/12 bg-teal-panel p-4 text-[15px] font-medium text-white shadow-2xl xl:hidden"
       >
         <LanguageSwitcher className="mb-3 flex p-1 text-sm" buttonClass="min-h-10 flex-1 px-3" />
         <Link href="/#why-we-exist" onClick={closeMenus} className={`${mobileLink} ${linkState(isActive("why-we-exist"))}`}>

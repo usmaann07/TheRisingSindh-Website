@@ -7,7 +7,6 @@ import { useLanguage } from "@/lib/language-context";
 import { engineAnchors, HERO_VIDEO, HERO_VIDEO_POSTER } from "@/lib/site";
 import { CountUp } from "@/components/CountUp";
 import { HeroVideo } from "@/components/HeroVideo";
-import { Horizon } from "@/components/Horizon";
 
 export function HeroSection() {
   const { t } = useLanguage();
@@ -19,7 +18,6 @@ export function HeroSection() {
 
   return (
     <div className="hero-scene ambient relative overflow-hidden text-white">
-      <Horizon />
       <section id="home" className="relative flex min-h-[min(92vh,60rem)] items-center pt-32 pb-20 sm:pt-40 sm:pb-28">
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">

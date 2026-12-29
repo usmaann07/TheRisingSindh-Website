@@ -52,7 +52,7 @@ export function WhatsAppButton() {
       {/* Floating trigger button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-4 py-3 bg-earth-deep hover:bg-earth-panel text-white font-medium rounded-full shadow-2xl transition-all duration-200 hover:scale-105 border border-white/15 cursor-pointer"
+        className="flex items-center gap-2 px-4 py-3 bg-teal-deep hover:bg-teal-panel text-white font-medium rounded-full shadow-2xl transition-all duration-200 hover:scale-105 border border-white/15 cursor-pointer"
         aria-label="Contact via WhatsApp"
       >
         <span className="w-2 h-2 rounded-full bg-gold" />

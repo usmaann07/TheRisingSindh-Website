@@ -5,17 +5,17 @@
   --font-sans: var(--font-plus-jakarta);
   --font-mono: var(--font-plus-jakarta);
 
-  /* Colours taken from the Indus Vision 2050 emblem: sunrise gold, sand and earth, with a touch of river teal in the view */
-  --color-earth-deep: #2e1f11;
-  --color-earth-panel: #3a2817;
+  /* Colours taken from the Indus Vision 2050 emblem: river teal, sunrise gold, sand and earth */
+  --color-teal-deep: #06303e;
+  --color-teal-panel: #083848;
   --color-gold: #ecb046;
   --color-gold-soft: #f6ce7c;
   --color-gold-ink: #7d5010;
   --color-cta: #ecb046;
   --color-cta-hover: #f6ce7c;
-  --color-cta-ink: #2a1b0c;
-  /* Dark text is a deep earth brown instead of neutral black */
-  --color-stone-900: #2f2113;
+  --color-cta-ink: #06242f;
+  /* Dark text is a teal ink instead of neutral black */
+  --color-stone-900: #0f303c;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -216,13 +216,13 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
 
 /* Navigation */
 .navbar-pill {
-  background: rgb(42 28 15 / 97%);
-  box-shadow: 0 10px 30px rgb(40 24 8 / 24%);
+  background: rgb(5 38 50 / 97%);
+  box-shadow: 0 10px 30px rgb(3 24 32 / 24%);
 }
 
 @media (min-width: 1024px) {
   .navbar-pill {
-    background: rgb(42 28 15 / 82%);
+    background: rgb(5 38 50 / 82%);
     backdrop-filter: blur(16px);
   }
 }
@@ -270,9 +270,9 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
   box-shadow:
     0 0 0 2px rgb(226 168 76 / 92%),
     0 0 26px rgb(236 176 70 / 20%),
-    0 2px 4px rgb(26 14 3 / 16%),
-    0 12px 28px rgb(26 14 3 / 24%),
-    0 36px 72px -12px rgb(26 14 3 / 46%);
+    0 2px 4px rgb(2 20 28 / 18%),
+    0 12px 28px rgb(2 20 28 / 28%),
+    0 36px 72px -12px rgb(2 20 28 / 54%);
 }
 
 .hero-video-screen video {
@@ -301,8 +301,8 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
   place-items: center;
   border: 1.5px solid var(--color-gold-soft);
   border-radius: 9999px;
-  background: radial-gradient(circle, #f0b552 0 58%, rgb(46 29 12 / 92%) 60%);
-  box-shadow: 0 8px 24px rgb(26 14 3 / 38%);
+  background: radial-gradient(circle, #f0b552 0 58%, rgb(5 38 50 / 92%) 60%);
+  box-shadow: 0 8px 24px rgb(2 20 28 / 38%);
   color: #fff;
   transform: translate(-50%, -50%);
   transition: scale 300ms var(--ease-out-soft), background-color 220ms ease;
@@ -316,7 +316,7 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
 .hero-panel {
   border: 1px solid rgb(246 206 124 / 18%);
   border-radius: 24px;
-  background: linear-gradient(165deg, rgb(255 226 164 / 12%), rgb(255 226 164 / 4%) 70%);
+  background: linear-gradient(165deg, rgb(121 194 212 / 13%), rgb(121 194 212 / 4%) 70%);
 }
 
 .hero-panel-link > :first-child,
@@ -584,7 +584,7 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
 @media (hover: hover) {
   .btn-amber-arrow:hover {
     background-color: var(--color-cta-hover);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), 0 10px 24px rgb(60 38 12 / 26%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), 0 10px 24px rgb(4 40 52 / 26%);
     transform: translateY(-2px);
   }
 
@@ -615,10 +615,10 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
 
 .sand-card-dark,
 .dialog-panel {
-  background: linear-gradient(150deg, #4a331c, #33220f);
+  background: linear-gradient(150deg, #0b4355, #06303e);
   border: 1px solid rgb(246 206 124 / 20%);
   border-radius: 20px;
-  box-shadow: 0 14px 36px rgb(50 30 10 / 22%);
+  box-shadow: 0 14px 36px rgb(3 30 40 / 22%);
 }
 
 .dialog-panel {
@@ -694,7 +694,7 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
   }
 
   .sand-card-dark:hover {
-    box-shadow: 0 24px 50px rgb(50 30 10 / 34%);
+    box-shadow: 0 24px 50px rgb(3 30 40 / 34%);
   }
 
   .sand-card-inset:hover {
@@ -1134,16 +1134,17 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
 
 /* ---------------------------------------------------------------------------
    Backgrounds
-   The emblem's own light: dusk-brown earth, sunrise gold and sand. Dark and light meet
-   the way a sunrise does, through bronze and gold, never on a hard edge.
+   The emblem's own scene, without the drawing: a teal evening sky over the Indus,
+   gold light low on the horizon, and sand. Dark and light meet as they do in that
+   sky, through pale river blue, never on a hard edge.
    --------------------------------------------------------------------------- */
 :root {
   --sand: #faf5e9;
   --sand-clear: rgb(250 245 233 / 0%);
-  --earth: #3b2816;
+  --teal: #0a4457;
   --fade: clamp(7rem, 13vw, 13rem);
-  /* Earth at the start, sand at the end; used in both directions */
-  --horizon: rgb(59 40 22 / 0%), rgb(98 67 35) 22%, rgb(156 113 62) 44%, rgb(212 171 109) 66%, rgb(241 220 176) 85%, var(--sand);
+  /* Teal at the start, sand at the end; used in both directions */
+  --horizon: rgb(10 68 87 / 0%), rgb(39 96 112) 24%, rgb(104 149 157) 48%, rgb(179 201 195) 70%, rgb(233 231 215) 88%, var(--sand);
 }
 
 body,
@@ -1161,77 +1162,66 @@ body,
   background-repeat: no-repeat;
 }
 
-/* Sand, with a breath of river light in one corner */
+/* River light */
 .section-surface--blue {
   --wash:
-    radial-gradient(ellipse 50rem 36rem at 98% 16%, rgb(121 194 212 / 13%), transparent),
-    radial-gradient(ellipse 56rem 42rem at 0% 80%, rgb(246 206 124 / 20%), transparent),
-    linear-gradient(165deg, #f8f2e2, #f2ebda 55%, #f7f1e1);
+    radial-gradient(ellipse 60rem 44rem at 96% 18%, rgb(121 194 212 / 24%), transparent),
+    linear-gradient(165deg, #f3f3ea, #e3ecea 55%, #eef0e6);
 }
 
 .section-surface--pearl {
   --wash:
-    radial-gradient(ellipse 60rem 44rem at 2% 28%, rgb(224 168 96 / 17%), transparent),
-    linear-gradient(195deg, #f8f1e1, #f3ead7 60%, #f7f0df);
+    radial-gradient(ellipse 58rem 44rem at 4% 30%, rgb(121 194 212 / 20%), transparent),
+    linear-gradient(195deg, #f4f3e9, #e6edea 60%, #f1f0e5);
 }
 
 .section-surface--incubator {
   --wash:
-    radial-gradient(ellipse 60rem 46rem at 96% 26%, rgb(246 206 124 / 24%), transparent),
-    linear-gradient(170deg, #f9f3e3, #f4ecd9 60%, #f8f1e0);
+    radial-gradient(ellipse 60rem 46rem at 94% 26%, rgb(121 194 212 / 20%), transparent),
+    radial-gradient(ellipse 52rem 40rem at 2% 78%, rgb(246 206 124 / 20%), transparent),
+    linear-gradient(170deg, #f5f3e8, #e9eee9 60%, #f3f0e4);
 }
 
-/* First sun */
+/* Sand and first sun */
 .section-surface--warm {
   --wash:
-    radial-gradient(ellipse 58rem 44rem at 2% 32%, rgb(246 206 124 / 30%), transparent),
-    linear-gradient(160deg, #f9f1de, #f4ead5 60%, #f8f1e0);
+    radial-gradient(ellipse 56rem 42rem at 2% 32%, rgb(246 206 124 / 26%), transparent),
+    linear-gradient(160deg, #f9f1de, #f4ecdb 60%, #f7f1e3);
 }
 
 .section-surface--ivory {
   --wash:
-    radial-gradient(ellipse 56rem 42rem at 96% 34%, rgb(236 176 112 / 18%), transparent),
-    linear-gradient(200deg, #faf4e5, #f5edda 60%, #f8f2e3);
+    radial-gradient(ellipse 56rem 42rem at 96% 34%, rgb(246 206 124 / 22%), transparent),
+    linear-gradient(200deg, #faf4e5, #f5eedd 60%, #f8f3e6);
 }
 
-/* Sunrise: the hero and its results strip are one sky, with the emblem's view at the foot of it */
+/* Evening sky: the hero and its results strip are one scene, so the light runs through both */
 .hero-scene {
-  --view: clamp(11rem, 21vw, 21rem);
-  background-color: var(--earth);
+  background-color: var(--teal);
   background-image:
-    linear-gradient(0deg, #f7d79a 0, #eebf72 calc(var(--view) * 0.42), #bd8443 calc(var(--view) * 0.78), #7a5229 calc(var(--view) * 1.12), rgb(97 64 31 / 0%) calc(var(--view) * 1.6)),
-    radial-gradient(ellipse 52rem 34rem at 78% 34rem, rgb(236 168 78 / 26%), rgb(236 168 78 / 10%) 50%, rgb(236 168 78 / 0%)),
-    linear-gradient(180deg, #2b1b0d, #432b15 24rem, #5a3b1d 46rem, #61401f);
+    linear-gradient(180deg, var(--horizon)),
+    linear-gradient(180deg, #04222d, #062f3d 30%, #093d4e 62%, var(--teal) 80%);
+  background-position: 0 calc(100% + 1px), 0 0;
+  background-repeat: no-repeat;
+  background-size: 100% var(--fade), 100% 100%;
 }
 
-.horizon {
-  position: absolute;
-  inset: auto 0 -1px;
-  z-index: -1;
-  width: 100%;
-  height: var(--view);
-}
-
-[dir="rtl"] .horizon {
-  transform: scaleX(-1);
-}
-
+/* The whole glow, movement included, stays above the join with the next section */
 .ambient.hero-scene::after {
-  bottom: calc(var(--view) * 0.58 - 28rem);
-  inset-inline-end: calc(37% - max(35rem, 45vw));
+  bottom: 2rem;
 }
 
 .hero-results {
-  padding-bottom: calc(var(--view) + 4.5rem);
+  padding-bottom: calc(var(--fade) + 3.5rem);
 }
 
 .section-surface--innovation {
   padding-block: calc(var(--fade) + 4rem);
-  background-color: var(--earth);
+  background-color: var(--teal);
   background-image:
     linear-gradient(0deg, var(--horizon)),
     linear-gradient(180deg, var(--horizon)),
-    linear-gradient(180deg, var(--earth), #2f1f10 50%, var(--earth));
+    linear-gradient(180deg, var(--teal), #06303f 50%, var(--teal));
   /* The extra pixel closes the hairline that rounding can leave at the join */
   background-position: 0 -1px, 0 calc(100% + 1px), 0 0;
   background-size: 100% var(--fade), 100% var(--fade), 100% 100%;
@@ -1239,15 +1229,15 @@ body,
 
 .section-surface--footer {
   padding-top: calc(var(--fade) + 3rem);
-  background-color: #2a1c0f;
+  background-color: #052a37;
   background-image:
     linear-gradient(0deg, var(--horizon)),
-    linear-gradient(180deg, var(--earth), #2a1c0f 70%);
+    linear-gradient(180deg, var(--teal), #052a37 70%);
   background-position: 0 -1px, 0 0;
   background-size: 100% var(--fade), 100% 100%;
 }
 
-/* Two very soft lights behind the content: bronze above, sunrise gold low down.
+/* Two very soft lights behind the content: river blue above, sunrise gold low down.
    Each is one painted layer that only ever moves, so it costs nothing while scrolling. */
 .ambient {
   isolation: isolate;
@@ -1266,13 +1256,13 @@ body,
 .ambient::before {
   top: -24rem;
   inset-inline-start: -28rem;
-  background: radial-gradient(closest-side, rgb(176 118 58 / 34%), rgb(176 118 58 / 13%) 48%, rgb(176 118 58 / 0%));
+  background: radial-gradient(closest-side, rgb(23 125 150 / 46%), rgb(23 125 150 / 18%) 48%, rgb(23 125 150 / 0%));
 }
 
 .ambient::after {
   bottom: -34rem;
   inset-inline-end: -18rem;
-  background: radial-gradient(closest-side, rgb(255 214 138 / 42%), rgb(246 190 108 / 24%) 24%, rgb(232 166 88 / 8%) 54%, rgb(232 166 88 / 2%) 78%, rgb(232 166 88 / 0%));
+  background: radial-gradient(closest-side, rgb(226 150 82 / 19%), rgb(222 150 84 / 14%) 26%, rgb(214 150 88 / 6%) 58%, rgb(214 150 88 / 0%));
 }
 
 /* Kept inside the solid part of the section, away from its blended edges */
@@ -1287,7 +1277,7 @@ body,
 
 .section-surface--innovation::after {
   bottom: -6rem;
-  opacity: 0.32;
+  opacity: 0.5;
 }
 
 @media (max-width: 767px) {
@@ -1316,17 +1306,17 @@ body,
   to { transform: translate3d(-11rem, -3rem, 0) scale(1.1); }
 }
 
-/* Partner With Us: the same warm dusk for the whole page */
+/* Partner With Us: the same evening sky for the whole page */
 .partner-premium {
   overflow: clip;
-  background-color: #2a1c0f;
-  background-image: linear-gradient(180deg, #2a1c0f, #422d18 42rem, #36250f 60%, #2a1c0f);
+  background-color: #052a37;
+  background-image: linear-gradient(180deg, #04222d, #073545 40rem, #06303f 60%, #052a37);
 }
 
 .partner-premium::after {
   top: 14rem;
   bottom: auto;
-  opacity: 0.13;
+  opacity: 0.6;
 }
 
 .partner-premium footer.section-surface--footer {
@@ -1367,8 +1357,8 @@ body,
 .partner-panel {
   border: 1px solid rgb(246 206 124 / 18%);
   border-radius: 24px;
-  background: linear-gradient(160deg, #4a341d, #372513);
-  box-shadow: 0 24px 60px rgb(30 18 6 / 30%);
+  background: linear-gradient(160deg, #0b4052, #083546);
+  box-shadow: 0 24px 60px rgb(2 22 30 / 30%);
 }
 
 .partner-panel {
@@ -1376,7 +1366,7 @@ body,
 }
 
 .partner-panel select option {
-  background-color: #372513;
+  background-color: #083546;
 }
 
 .partner-card {

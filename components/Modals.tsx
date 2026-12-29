@@ -220,7 +220,7 @@ export function ActionModal({ onClose, type }: ModalProps) {
                     id="modal-track"
                     value={formData.track}
                     onChange={(e) => setFormData({ ...formData, track: e.target.value as Track })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-earth-deep border border-white/10 text-white text-base focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-teal-deep border border-white/10 text-white text-base focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40"
                   >
                     {tracks.map((track) => (
                       <option key={track} value={track}>{t.common[track]}</option>

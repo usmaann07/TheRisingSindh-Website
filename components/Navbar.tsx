@@ -129,8 +129,8 @@ export function Navbar() {
   ];
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-3 sm:top-5 sm:px-6">
-      <div className="navbar-pill pointer-events-auto mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2 rounded-full border border-white/12 px-4 py-1.5 text-white sm:px-6 xl:gap-3">
+    <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-3 sm:top-5">
+      <div className="navbar-pill pointer-events-auto mx-auto flex w-full max-w-[1680px] items-center justify-between gap-2 rounded-full border border-white/12 px-4 py-1.5 text-white sm:px-6 xl:gap-3">
         <Link href="/#home" onClick={closeMenus} className="flex shrink-0 items-center gap-2.5 sm:gap-3">
           <Logo width={74} priority className="h-16 w-[74px] shrink-0" />
           <span className="flex flex-col">

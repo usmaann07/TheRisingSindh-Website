@@ -1,10 +1,14 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useSyncExternalStore } from "react";
-import { usePathname } from "next/navigation";
 import { Language, SiteContent, contentMap } from "./content";
 
 const LANGUAGE_STORAGE_KEY = "indus_vision_lang";
+/** Only a language that has its own copy can be shown. */
+function toLanguage(value: string | null): Language {
+  return (value === "sd" || value === "ur") && contentMap[value] ? value : "en";
+}
+
 const languageSubscribers = new Set<() => void>();
 let currentLanguage: Language = "en";
 
@@ -20,9 +24,7 @@ function subscribeToLanguage(onChange: () => void) {
   languageSubscribers.add(onChange);
   const handleStorage = (event: StorageEvent) => {
     if (event.key === LANGUAGE_STORAGE_KEY || event.key === null) {
-      currentLanguage = event.newValue === "sd" || event.newValue === "ur"
-        ? event.newValue
-        : "en";
+      currentLanguage = toLanguage(event.newValue);
       onChange();
     }
   };
@@ -30,8 +32,8 @@ function subscribeToLanguage(onChange: () => void) {
   window.addEventListener("storage", handleStorage);
 
   // Restore the saved choice so it survives reloads and direct page loads.
-  const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
-  if ((saved === "sd" || saved === "ur") && saved !== currentLanguage) {
+  const saved = toLanguage(window.localStorage.getItem(LANGUAGE_STORAGE_KEY));
+  if (saved !== currentLanguage) {
     currentLanguage = saved;
     onChange();
   }
@@ -57,8 +59,6 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     getServerLanguageSnapshot
   );
 
-  const isPartnerPage = usePathname().startsWith("/be-our-partner");
-
   const setLanguage = (lang: Language) => {
     if (typeof window !== "undefined") {
       currentLanguage = lang;
@@ -72,9 +72,9 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     document.documentElement.dir = language === "sd" || language === "ur" ? "rtl" : "ltr";
     document.documentElement.lang = language;
-    const copy = contentMap[language];
-    const title = isPartnerPage ? copy.partner.metaTitle : copy.meta.title;
-    const description = isPartnerPage ? copy.partner.metaDescription : copy.meta.description;
+    const copy = contentMap[language] ?? contentMap.en;
+    const title = copy.meta.title;
+    const description = copy.hero.text;
     const applyMetadata = () => {
       if (document.title !== title) document.title = title;
       const meta = document.querySelector('meta[name="description"]');
@@ -86,10 +86,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     const observer = new MutationObserver(applyMetadata);
     observer.observe(document.head, { childList: true, subtree: true, characterData: true });
     return () => observer.disconnect();
-  }, [language, isPartnerPage]);
+  }, [language]);
 
   const isRTL = language === "sd" || language === "ur";
-  const t = contentMap[language];
+  const t = contentMap[language] ?? contentMap.en;
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t, isRTL }}>

@@ -158,21 +158,6 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
   }
 }
 
-/* Photographs drift slightly inside their frame. Runs on the compositor, with no script. */
-@supports (animation-timeline: view()) {
-  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-    .parallax-image {
-      animation: parallax linear both;
-      animation-timeline: view();
-    }
-  }
-}
-
-@keyframes parallax {
-  from { transform: scale(1.12) translate3d(0, -4%, 0); }
-  to { transform: scale(1.12) translate3d(0, 4%, 0); }
-}
-
 .press {
   transition: transform 200ms var(--ease-out-soft), background-color 200ms ease, color 200ms ease, border-color 200ms ease;
 }
@@ -193,27 +178,6 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
   translate: -2px -2px;
 }
 
-/* Opens and closes to its natural height: FAQ answers and the mobile sub-menu */
-.disclosure {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  opacity: 0;
-  transition: grid-template-rows 320ms var(--ease-out-soft), opacity 220ms ease, visibility 0s 320ms;
-}
-
-.disclosure > * {
-  min-height: 0;
-  overflow: hidden;
-}
-
-.disclosure[data-open] {
-  grid-template-rows: 1fr;
-  visibility: visible;
-  opacity: 1;
-  transition-delay: 0s;
-}
-
 /* Navigation */
 .navbar-pill {
   background: rgb(5 38 50 / 97%);
@@ -227,7 +191,35 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
   }
 }
 
-.nav-dropdown,
+/* Desktop menu links: on hover a line of river blue running into gold is drawn beneath.
+   The current section keeps the line. */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  position: absolute;
+  inset-inline: 0.875rem;
+  bottom: 0.2rem;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #79c2d4, var(--color-gold) 60%, var(--color-gold-soft));
+  content: "";
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-out-soft), opacity 200ms ease;
+}
+
+[dir="rtl"] .nav-link::after {
+  transform-origin: right center;
+}
+
+.nav-link:is(:hover, :focus-visible, [aria-current])::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
 .mobile-navigation-drawer {
   visibility: hidden;
   opacity: 0;
@@ -235,7 +227,6 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
   transition: opacity 200ms ease, transform 280ms var(--ease-out-soft), visibility 0s 280ms;
 }
 
-.nav-dropdown[data-open],
 .mobile-navigation-drawer[data-open] {
   visibility: visible;
   opacity: 1;
@@ -310,44 +301,6 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
 
 .hero-video-cover:is(:hover, :focus-visible) .hero-video-play {
   scale: 1.07;
-}
-
-/* A pane of the same evening light, not a box on top of it */
-.hero-panel {
-  border: 1px solid rgb(246 206 124 / 18%);
-  border-radius: 24px;
-  background: linear-gradient(165deg, rgb(121 194 212 / 13%), rgb(121 194 212 / 4%) 70%);
-}
-
-.hero-panel-link > :first-child,
-.hero-panel-link > :nth-child(2) {
-  transition: transform 360ms var(--ease-out-soft);
-}
-
-.hero-panel-link:is(:hover, :focus-visible) > :nth-child(2) {
-  transform: translate3d(6px, 0, 0);
-}
-
-[dir="rtl"] .hero-panel-link:is(:hover, :focus-visible) > :nth-child(2) {
-  transform: translate3d(-6px, 0, 0);
-}
-
-.result-item {
-  padding: 1.25rem 0;
-  border-top: 1px solid rgb(246 206 124 / 22%);
-}
-
-@media (min-width: 640px) {
-  .result-item {
-    padding: 0.25rem 1.75rem;
-    border-top: 0;
-    border-inline-start: 1px solid rgb(246 206 124 / 26%);
-  }
-}
-
-[dir="rtl"] .result-item > :first-child {
-  font-size: 1.75rem;
-  line-height: 1.9;
 }
 
 /* Pointer companion, only on devices with a mouse */
@@ -487,12 +440,6 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
   text-align: start;
 }
 
-@media (max-width: 639px) {
-  :root[lang="ur"][dir="rtl"] .problem-proof-copy {
-    text-align: center;
-  }
-}
-
 :root[dir="rtl"] :is(.tracking-tighter, .tracking-tight, .tracking-normal, .tracking-wide, .tracking-wider, .tracking-widest) {
   letter-spacing: normal;
 }
@@ -501,42 +448,12 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
   transform: scaleX(-1);
 }
 
-:root[dir="rtl"] :is(input, select, textarea) {
-  min-height: 3rem;
-  line-height: 1.8;
-  text-align: start;
-}
-
-:root[dir="rtl"] input[type="tel"] {
-  direction: ltr;
-  text-align: left;
-}
-
 :root:is([lang="sd"], [lang="ur"]) :is(.btn-amber-arrow, .btn-ghost) {
   font-size: 1rem;
   line-height: 1.8;
 }
 
-@keyframes enter {
-  from {
-    opacity: var(--enter-opacity, 1);
-    transform: translate3d(0, var(--enter-y, 0), 0);
-  }
-}
-
-@utility animate-in {
-  animation: enter var(--tw-duration, 150ms) ease-out backwards;
-}
-
-@utility fade-in {
-  --enter-opacity: 0;
-}
-
-@utility slide-in-from-bottom-2 {
-  --enter-y: 0.5rem;
-}
-
-/* Buttons: the same gold on every page and background */
+/* Buttons: the same gold on every background */
 
 .btn-amber-arrow,
 .btn-ghost {
@@ -613,16 +530,11 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
   box-shadow: 0 1px 2px rgb(48 52 44 / 5%), 0 14px 34px rgb(48 52 44 / 7%);
 }
 
-.sand-card-dark,
-.dialog-panel {
+.sand-card-dark {
   background: linear-gradient(150deg, #0b4355, #06303e);
   border: 1px solid rgb(246 206 124 / 20%);
   border-radius: 20px;
   box-shadow: 0 14px 36px rgb(3 30 40 / 22%);
-}
-
-.dialog-panel {
-  animation: rise 420ms var(--ease-out-soft) backwards;
 }
 
 .sand-card-inset {
@@ -630,47 +542,6 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
   border: 1px solid rgb(255 255 255 / 75%);
   border-radius: 16px;
   box-shadow: 0 4px 14px rgb(48 52 44 / 4%);
-}
-
-.footer-link {
-  position: relative;
-  display: inline-flex;
-  width: fit-content;
-  text-decoration: none;
-}
-
-.footer-link::after {
-  position: absolute;
-  inset-inline: 0;
-  bottom: -3px;
-  height: 1px;
-  background: var(--color-gold);
-  content: "";
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 550ms cubic-bezier(0.2, 0.75, 0.25, 1);
-}
-
-.footer-link:hover::after,
-.footer-link:focus-visible::after {
-  transform: scaleX(1);
-}
-
-:root[dir="rtl"] .footer-link::after {
-  transform-origin: right center;
-}
-
-.sand-card.border-s-4 {
-  border-inline-start-width: 4px;
-  border-inline-start-color: var(--color-gold);
-}
-
-.sand-card[aria-pressed="true"] {
-  border-color: rgba(187, 135, 38, 0.58);
-  box-shadow:
-    0 12px 32px rgba(58, 42, 27, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 0 0 1px rgba(187, 135, 38, 0.12);
 }
 
 .sand-card:focus-visible,
@@ -689,10 +560,6 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
     box-shadow: 0 2px 4px rgb(48 52 44 / 5%), 0 24px 48px rgb(48 52 44 / 12%);
   }
 
-  .sand-card.border-s-4:hover {
-    border-inline-start-color: var(--color-gold);
-  }
-
   .sand-card-dark:hover {
     box-shadow: 0 24px 50px rgb(3 30 40 / 34%);
   }
@@ -709,6 +576,11 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
 
   main section[id] {
     padding-block: 3.5rem;
+  }
+
+  /* Keeps the text on the solid teal, clear of both blended edges */
+  main section[id].section-surface--innovation {
+    padding-block: calc(var(--fade) + 1.5rem);
   }
 
   main section[id] > .max-w-7xl {
@@ -934,177 +806,6 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
     gap: 2rem;
   }
 
-  #problem-strip [data-mobile-carousel] {
-    gap: 0.75rem;
-  }
-
-  #problem-strip [data-mobile-carousel] > * {
-    flex-basis: min(86vw, 22rem);
-  }
-
-  #problem-strip .problem-unemployment-card {
-    justify-content: flex-start;
-  }
-
-  #problem-strip .problem-unemployment-source {
-    margin-top: 1.25rem;
-    padding-top: 0.75rem;
-  }
-
-  #problem-strip .problem-proof-card {
-    gap: 1rem;
-  }
-
-  #problem-strip .problem-proof-metrics {
-    gap: 1rem;
-    padding: 0.875rem 1rem;
-  }
-
-  #problem-strip .problem-proof-metric {
-    width: 3.5rem;
-    height: 3.5rem;
-    border-radius: 0.875rem;
-  }
-
-  #problem-strip .problem-market-layout {
-    gap: 1rem;
-  }
-
-  #problem-strip .problem-market-chart {
-    padding: 0.875rem;
-  }
-
-  #problem-strip .problem-market-chart-heading {
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  #problem-strip .problem-market-chart-heading > div {
-    flex: 1 1 100%;
-  }
-
-  #problem-strip .problem-market-chart-heading .font-serif {
-    font-size: 1.25rem;
-    line-height: 1.2;
-  }
-
-  #problem-strip .problem-market-chart-heading > span {
-    font-size: 0.625rem;
-  }
-
-  #problem-strip .problem-market-chart-plot {
-    height: 5rem;
-    margin-top: 0.625rem;
-  }
-
-  #problem-strip [data-mobile-carousel] .sand-card-inset {
-    gap: 1rem;
-    padding-inline: 0.75rem;
-  }
-
-  #four-engines [data-mobile-carousel] > * {
-    flex-basis: min(80vw, 20rem);
-  }
-
-  #global-bridge [data-mobile-carousel] > * {
-    flex-basis: min(84vw, 21rem);
-  }
-
-  #the-proof [data-mobile-carousel] > * {
-    flex-basis: min(78vw, 19rem);
-  }
-
-  #evening-academy [data-mobile-carousel] > * {
-    flex-basis: min(84vw, 22rem);
-  }
-
-  #join-us [data-mobile-carousel] > * {
-    flex-basis: min(84vw, 22rem);
-  }
-
-  #business-growth [data-scroll-stagger].grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
-
-  #business-growth [data-scroll-stagger].sme-concept-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  #business-growth .sme-concept-card {
-    min-width: 0;
-    width: 100%;
-    padding: 1rem;
-    box-sizing: border-box;
-  }
-
-  #business-growth .sme-concept-heading {
-    display: grid;
-    grid-template-columns: 2.25rem minmax(0, 1fr);
-    align-items: start;
-    gap: 0.625rem;
-    margin-bottom: 0.75rem;
-  }
-
-  #business-growth .sme-concept-icon {
-    display: grid;
-    width: 2.25rem;
-    height: 2.25rem;
-    place-items: center;
-    padding: 0.375rem;
-    border-radius: 0.75rem;
-  }
-
-  #business-growth .sme-concept-icon svg {
-    width: 1.125rem;
-    height: 1.125rem;
-  }
-
-  #business-growth .sme-concept-title {
-    min-width: 0;
-    font-size: clamp(1rem, 4.5vw, 1.2rem);
-    line-height: 1.25;
-    overflow-wrap: anywhere;
-  }
-
-  #business-growth .sme-concept-card p {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  #business-growth .sme-concept-footer {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: start;
-    gap: 0.5rem;
-    margin-top: 1rem;
-    padding-top: 0.75rem;
-    font-size: 0.6875rem;
-    line-height: 1.4;
-  }
-
-  #business-growth .sme-concept-footer-primary,
-  #business-growth .sme-concept-footer-secondary {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  #business-growth .sme-concept-footer-secondary {
-    text-align: end;
-  }
-
-  #sehwan-campus [class~="sm:grid-cols-2"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  #join-us [class~="min-h-[260px]"] {
-    min-height: 0;
-  }
-
-  #join-us [class~="min-h-[260px]"] > div:last-child {
-    padding-top: 1rem;
-  }
-
   .whatsapp-contact {
     bottom: max(0.75rem, env(safe-area-inset-bottom));
     left: auto;
@@ -1112,7 +813,7 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
     inset-inline-end: max(0.75rem, env(safe-area-inset-right));
   }
 
-  .whatsapp-contact > button {
+  .whatsapp-contact > a {
     min-height: 2.75rem;
     padding: 0.7rem 0.9rem;
   }
@@ -1175,13 +876,6 @@ body,
     linear-gradient(195deg, #f4f3e9, #e6edea 60%, #f1f0e5);
 }
 
-.section-surface--incubator {
-  --wash:
-    radial-gradient(ellipse 60rem 46rem at 94% 26%, rgb(121 194 212 / 20%), transparent),
-    radial-gradient(ellipse 52rem 40rem at 2% 78%, rgb(246 206 124 / 20%), transparent),
-    linear-gradient(170deg, #f5f3e8, #e9eee9 60%, #f3f0e4);
-}
-
 /* Sand and first sun */
 .section-surface--warm {
   --wash:
@@ -1195,7 +889,7 @@ body,
     linear-gradient(200deg, #faf4e5, #f5eedd 60%, #f8f3e6);
 }
 
-/* Evening sky: the hero and its results strip are one scene, so the light runs through both */
+/* Evening sky: the hero and its river strip are one scene, so the light runs through both */
 .hero-scene {
   background-color: var(--teal);
   background-image:
@@ -1211,7 +905,7 @@ body,
   bottom: 2rem;
 }
 
-.hero-results {
+.hero-river {
   padding-bottom: calc(var(--fade) + 3.5rem);
 }
 
@@ -1304,93 +998,4 @@ body,
 
 @keyframes drift-low {
   to { transform: translate3d(-11rem, -3rem, 0) scale(1.1); }
-}
-
-/* Partner With Us: the same evening sky for the whole page */
-.partner-premium {
-  overflow: clip;
-  background-color: #052a37;
-  background-image: linear-gradient(180deg, #04222d, #073545 40rem, #06303f 60%, #052a37);
-}
-
-.partner-premium::after {
-  top: 14rem;
-  bottom: auto;
-  opacity: 0.6;
-}
-
-.partner-premium footer.section-surface--footer {
-  padding-top: 4rem;
-  border-top: 1px solid rgb(246 206 124 / 18%);
-  background: none;
-}
-
-.partner-title {
-  background: linear-gradient(180deg, #fff 30%, var(--color-gold-soft));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Room inside the clipped gradient for letters that reach far below the line */
-[dir="rtl"] .partner-title {
-  padding-bottom: 0.45em;
-}
-
-.partner-rule {
-  display: inline-block;
-  width: 3rem;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-gold));
-}
-
-.partner-rule--end {
-  transform: scaleX(-1);
-}
-
-.partner-rule--center {
-  width: 8rem;
-  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
-}
-
-.partner-card,
-.partner-panel {
-  border: 1px solid rgb(246 206 124 / 18%);
-  border-radius: 24px;
-  background: linear-gradient(160deg, #0b4052, #083546);
-  box-shadow: 0 24px 60px rgb(2 22 30 / 30%);
-}
-
-.partner-panel {
-  color-scheme: dark;
-}
-
-.partner-panel select option {
-  background-color: #083546;
-}
-
-.partner-card {
-  transition: border-color 300ms ease, box-shadow 360ms ease, transform 360ms var(--ease-out-soft);
-}
-
-.partner-card:hover,
-.partner-card:focus-within {
-  border-color: rgb(246 206 124 / 50%);
-}
-
-@media (hover: hover) {
-  .partner-card:hover {
-    transform: translateY(-4px);
-  }
-}
-
-.partner-medallion {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.75rem;
-  height: 3.75rem;
-  border: 1px solid rgb(246 206 124 / 40%);
-  border-radius: 9999px;
-  background-color: rgb(246 206 124 / 10%);
 }

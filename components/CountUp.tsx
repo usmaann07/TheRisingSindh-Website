@@ -5,7 +5,7 @@ import React, { useEffect, useRef } from "react";
 const DURATION = 1100;
 
 /**
- * Counts up to a figure such as "10.9%" or "760,000+" the first time it is seen.
+ * Counts up to a figure such as "10.9%" or "20+" the first time it is seen.
  * The real figure is in the page from the start. Text such as "1 in 3" is left as it is.
  */
 export function CountUp({ value, className }: { value: string; className?: string }) {

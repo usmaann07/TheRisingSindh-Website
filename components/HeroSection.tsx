@@ -1,20 +1,35 @@
 "use client";
 
-import React from "react";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import React, { useRef } from "react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
-import { engineAnchors, HERO_VIDEO, HERO_VIDEO_POSTER } from "@/lib/site";
-import { CountUp } from "@/components/CountUp";
-import { HeroVideo } from "@/components/HeroVideo";
+import { HERO_VIDEO, HERO_VIDEO_POSTER } from "@/lib/site";
+import { HeroVideo, HeroVideoHandle } from "@/components/HeroVideo";
+
+// Two streams join and flow on as one river
+function River() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 600 120" preserveAspectRatio="none" fill="none" className="h-28 w-full min-w-0">
+      <defs>
+        <linearGradient id="river-flow" x1="0" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#79c2d4" stopOpacity="0.35" />
+          <stop offset="0.5" stopColor="#79c2d4" />
+          <stop offset="1" stopColor="#f6ce7c" />
+        </linearGradient>
+      </defs>
+      <g stroke="url(#river-flow)" strokeLinecap="round">
+        <path vectorEffect="non-scaling-stroke" strokeWidth="2" d="M0 28 C 150 28 170 58 320 58 S 480 60 600 60" />
+        <path vectorEffect="non-scaling-stroke" strokeWidth="2" d="M0 92 C 150 92 170 62 320 62 S 480 60 600 60" />
+        <path vectorEffect="non-scaling-stroke" strokeWidth="5" d="M320 60 C 400 60 480 60.5 600 60" />
+      </g>
+    </svg>
+  );
+}
 
 export function HeroSection() {
   const { t } = useLanguage();
-  const results = [
-    { value: t.problemStrip.stats[0].number, label: t.common.degreeUnemployment, sub: t.common.degreeUnemploymentSub },
-    { value: t.theProof.stats[0].number, label: t.common.siliconValleyRank, sub: t.common.siliconValleyRankSub },
-    { value: t.theProof.stats[1].number, label: t.common.countriesServed, sub: t.common.countriesServedSub }
-  ];
+  const filmRef = useRef<HeroVideoHandle>(null);
+  const { sources, mouth } = t.hero.river;
 
   return (
     <div className="hero-scene ambient relative overflow-hidden text-white">
@@ -22,76 +37,48 @@ export function HeroSection() {
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
             <div className="min-w-0">
-              <p className="hero-entrance flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-widest text-gold">
-                <span aria-hidden="true" className="h-px w-6 bg-current" />
-                {t.hero.badge}
-              </p>
-
-              <h1 className="mt-6 font-serif text-5xl font-normal leading-[1.02] tracking-tight text-white sm:text-7xl lg:text-[clamp(4.25rem,6.2vw,6.75rem)]">
-                <span className="hero-entrance hero-line block [--d:90ms]">{t.hero.title}</span>
-                <span className="hero-entrance hero-line block text-gold-soft [--d:190ms]">{t.hero.highlight}</span>
+              <h1 className="font-serif text-5xl font-normal leading-[1.02] tracking-tight text-white sm:text-7xl lg:text-[clamp(4.25rem,6.2vw,6.75rem)]">
+                <span className="hero-entrance hero-line block">{t.hero.title} </span>
+                <span className="hero-entrance hero-line block text-gold-soft [--d:100ms]">{t.hero.highlight}</span>
               </h1>
 
-              <p className="hero-entrance mt-7 max-w-xl text-lg leading-relaxed text-stone-200 [--d:300ms]">
-                {t.hero.subtitle}
-              </p>
+              <p className="hero-entrance mt-7 max-w-xl text-lg leading-relaxed text-stone-200 [--d:210ms]">{t.hero.text}</p>
 
-              <div className="hero-entrance mt-9 flex flex-wrap items-center gap-3 [--d:380ms]">
-                <Link href="/be-our-partner/" className="btn-amber-arrow btn-lg">
-                  <span className="btn-text">{t.nav.partner}</span>
+              <div className="hero-entrance mt-9 flex flex-wrap items-center gap-3 [--d:300ms]">
+                <a href="#partners" className="btn-amber-arrow btn-lg">
+                  <span className="btn-text">{t.nav.partnerWithUs}</span>
                   <span className="btn-arrow-box"><ArrowUpRight className="h-5 w-5" /></span>
-                </Link>
-                <a href="#four-engines" className="btn-ghost">{t.hero.ctaSecondary}</a>
+                </a>
+                <button type="button" onClick={() => filmRef.current?.play()} className="btn-ghost gap-2.5">
+                  <Play aria-hidden="true" className="h-4 w-4 fill-current" />
+                  {t.hero.watchFilm}
+                </button>
               </div>
-
-              <p className="hero-entrance mt-9 text-sm text-stone-300 [--d:460ms]">{t.meta.positioning}</p>
             </div>
 
             <div className="hero-entrance relative flex min-w-0 justify-center [--d:260ms] lg:justify-end">
-              {HERO_VIDEO ? (
-                <HeroVideo src={HERO_VIDEO} poster={HERO_VIDEO_POSTER} />
-              ) : (
-                <nav aria-label={t.hero.panelTitle} className="hero-panel w-full max-w-[34rem] p-5 sm:p-8">
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-gold">{t.hero.panelTitle}</p>
-                  <ul className="divide-y divide-white/10">
-                    {t.fourEngines.engines.map((engine, index) => (
-                      <li key={engine.id}>
-                        <a href={engineAnchors[engine.id]} className="hero-panel-link group flex items-center gap-4 py-4 sm:gap-5 sm:py-5">
-                          <span className="font-serif text-2xl font-light text-gold/80">0{index + 1}</span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block font-serif text-xl text-white">{engine.title}</span>
-                            <span className="mt-0.5 block text-sm text-stone-300">{engine.role}</span>
-                          </span>
-                          <ArrowUpRight className="h-5 w-5 shrink-0 text-stone-300 group-hover:text-gold" />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              )}
+              <HeroVideo ref={filmRef} src={HERO_VIDEO} poster={HERO_VIDEO_POSTER} />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="hero-results relative pt-10 text-white md:pt-14">
+      <div className="hero-river relative pt-10 md:pt-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <h2 data-scroll-reveal className="font-serif text-3xl font-normal leading-snug tracking-tight lg:col-span-4">
-              {t.common.resultsSpeak}
-            </h2>
-            <div data-scroll-reveal data-scroll-stagger className="result-grid grid grid-cols-1 sm:grid-cols-3 lg:col-span-8">
-              {results.map((result) => (
-                <div key={result.label} className="result-item">
-                  <p className="font-serif text-4xl font-normal tracking-tight text-gold-soft"><CountUp value={result.value} /></p>
-                  <p className="mt-2 text-[11px] font-semibold uppercase tracking-wider text-white">{result.label}</p>
-                  <p className="mt-1 text-sm text-stone-300">{result.sub}</p>
-                </div>
+          <div
+            data-scroll-reveal
+            className="grid grid-cols-[minmax(0,6.5rem)_1fr_minmax(0,7rem)] items-center gap-3 font-serif text-base leading-snug sm:grid-cols-[auto_1fr_auto] sm:gap-6 sm:text-2xl"
+          >
+            <div className="flex h-28 flex-col justify-between">
+              {sources.map((source) => (
+                <p key={source} className="flex h-1/2 items-center">{source}</p>
               ))}
             </div>
+            <River />
+            <p className="text-gold-soft sm:max-w-56 lg:max-w-none">{mouth}</p>
           </div>
         </div>
-      </section>
+      </div>
     </div>
   );
 }

@@ -38,7 +38,8 @@ const notoNastaliqUrdu = Noto_Nastaliq_Urdu({
   display: "swap"
 });
 
-const { title, description, slogan } = contentMap.en.meta;
+const { title, slogan } = contentMap.en.meta;
+const description = contentMap.en.hero.text;
 const ogImage = "/images/og-indus-vision.jpg";
 
 export const metadata: Metadata = {
@@ -49,22 +50,13 @@ export const metadata: Metadata = {
   title,
   description,
   applicationName: BRAND_NAME,
-  keywords: [
-    BRAND_NAME,
-    "small business growth Sindh",
-    "startup incubation Sindh",
-    "Evening Academy Sehwan",
-    "innovation lab Sehwan",
-    "Global Bridge",
-    "Ali Murtaza Solangi"
-  ],
   authors: [{ name: BRAND_NAME }],
   openGraph: {
     title,
     description,
     url: "/",
     siteName: BRAND_NAME,
-    images: [{ url: ogImage, width: 1200, height: 630, alt: "Young builders in a maker lab" }],
+    images: [{ url: ogImage, width: 1200, height: 630, alt: BRAND_NAME }],
     locale: "en_PK",
     type: "website"
   },
@@ -85,7 +77,6 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Organization",
     name: BRAND_NAME,
-    alternateName: [contentMap.sd, contentMap.ur].map((copy) => copy.meta.title.split(" | ")[0]),
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/logo/logo-emblem.png`,
     slogan,
@@ -98,7 +89,7 @@ export default function RootLayout({
     },
     founder: {
       "@type": "Person",
-      name: "Ali Murtaza Solangi"
+      name: contentMap.en.proof.founderName
     }
   };
 

@@ -1,11 +1,14 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useImperativeHandle, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { Picture } from "@/components/Picture";
 
-const playLabel = { en: "Play video", sd: "وڊيو هلايو", ur: "ویڈیو چلائیں" };
+export interface HeroVideoHandle {
+  /** Plays the film from the start, with sound */
+  play: () => void;
+}
 
 const sweep = "M-62 235 C -88 5 5 -76 290 -52 C 28 -58 -70 28 -62 235 Z";
 
@@ -52,8 +55,8 @@ function GoldenLight() {
  * The intro film. Plays by itself without sound once the page has loaded, and rests while it
  * is scrolled out of view. Visitors who ask for less motion or less data get a play button.
  */
-export function HeroVideo({ src, poster }: { src: string; poster: string }) {
-  const { t, language } = useLanguage();
+export function HeroVideo({ src, poster, ref }: { src: string; poster: string; ref?: React.Ref<HeroVideoHandle> }) {
+  const { t } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
   // waiting: poster only · manual: poster with play button · playing: the player itself
   const [state, setState] = useState<"waiting" | "manual" | "playing">("waiting");
@@ -105,11 +108,14 @@ export function HeroVideo({ src, poster }: { src: string; poster: string }) {
     const video = videoRef.current;
     if (!video) return;
     video.muted = false;
+    video.currentTime = 0;
     setState("playing");
     video.focus({ preventScroll: true });
+    video.scrollIntoView({ block: "center" });
     // If the browser refuses, the visitor still has the player's own controls.
     void video.play().catch(() => {});
   };
+  useImperativeHandle(ref, () => ({ play }));
 
   return (
     <div className="hero-video w-full max-w-[37rem]">
@@ -130,7 +136,7 @@ export function HeroVideo({ src, poster }: { src: string; poster: string }) {
           className="absolute inset-0 h-full w-full object-contain"
         />
         {state !== "playing" && (
-          <button type="button" onClick={play} aria-label={playLabel[language]} className="hero-video-cover">
+          <button type="button" onClick={play} aria-label={t.hero.watchFilm} className="hero-video-cover">
             <Picture
               src={poster}
               widths={[640, 1280]}

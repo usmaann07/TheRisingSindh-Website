@@ -62,7 +62,7 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
-    url: SITE_URL,
+    url: "/",
     siteName: BRAND_NAME,
     images: [{ url: ogImage, width: 1200, height: 630, alt: "Young builders in a maker lab" }],
     locale: "en_PK",
@@ -86,7 +86,7 @@ export default function RootLayout({
     "@type": "Organization",
     name: BRAND_NAME,
     alternateName: [contentMap.sd, contentMap.ur].map((copy) => copy.meta.title.split(" | ")[0]),
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     logo: `${SITE_URL}/logo/logo-emblem.png`,
     slogan,
     description,

@@ -1,8 +1,9 @@
 // Brand and contact settings in one place.
 export const BRAND_NAME = "Indus Vision 2050";
 
-// Still the previous domain. Change it here when the domain migration happens.
-export const SITE_URL = "https://www.therisingsindh.org";
+// The one address used for the sitemap, robots.txt, canonical and social tags and structured data.
+// Keep the "www": Vercel redirects the bare domain to it. No trailing slash.
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.indusvision2050.org").replace(/\/+$/, "");
 
 // Where each of the four parts is explained on the homepage
 export const engineAnchors: Record<string, string> = {

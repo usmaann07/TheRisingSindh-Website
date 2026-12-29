@@ -1,15 +1,15 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
+import { Picture } from "@/components/Picture";
 
 export function TheTurnSection() {
   const { t } = useLanguage();
 
   return (
-    <section id="why-we-exist" className="school-background school-background--warm py-20 md:py-28 text-[#1c1917] border-b border-[#eae3db] overflow-hidden">
+    <section id="why-we-exist" className="section-surface section-surface--warm py-20 md:py-28 text-stone-900 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Split Showcase (Exact Webflow Inspo Screenshot Lower Half) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -19,14 +19,18 @@ export function TheTurnSection() {
             data-scroll-direction="left"
             className="lg:col-span-6 relative"
           >
-            <div className="sand-card overflow-hidden p-2 group">
-              <Image
-                src="/images/sehwan-lab.jpg"
-                alt="Student building at modern wooden desk with tech hardware"
-                width={600}
-                height={500}
-                className="w-full h-auto rounded-[18px] object-cover group-hover:scale-102 transition-transform duration-500"
-              />
+            <div className="sand-card overflow-hidden p-2">
+              <div className="overflow-hidden rounded-[14px]">
+                <Picture
+                  src="/images/innovation-hub"
+                  widths={[480, 737]}
+                  width={737}
+                  height={553}
+                  sizes="(min-width: 1024px) 45vw, 92vw"
+                  alt={t.common.makersInnovationHub}
+                  className="parallax-image aspect-[4/3] w-full object-cover"
+                />
+              </div>
             </div>
           </div>
 
@@ -34,32 +38,31 @@ export function TheTurnSection() {
           <div
             data-scroll-reveal
             data-scroll-direction="right"
-            data-scroll-delay="0.15"
             className="lg:col-span-6 space-y-6"
           >
-            <div className="flex items-center gap-2 text-[11px] font-semibold tracking-widest text-[#d97706] uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#d97706]" />
-              <span>{t.theTurn.badge}</span>
-            </div>
+            <p className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-widest text-gold-ink">
+              <span aria-hidden="true" className="h-px w-6 bg-current" />
+              {t.theTurn.badge}
+            </p>
 
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-stone-900 tracking-tight leading-[1.08]">
+            <h2 className="font-serif text-4xl font-normal leading-[1.1] tracking-tight text-stone-900 sm:text-5xl lg:text-6xl">
               {t.theTurn.title}
             </h2>
 
-            <p className="text-sm sm:text-base text-stone-600 leading-relaxed font-normal max-w-lg">
+            <p className="max-w-lg text-base leading-relaxed text-stone-600">
               {t.theTurn.description}
             </p>
 
             <div className="pt-2">
               <a
-                href="#the-model"
-                className="btn-amber-arrow cursor-pointer group"
+                href="#four-engines"
+                className="btn-amber-arrow"
               >
                 <span className="btn-text">
-                  {t.nav.theModel}
+                  {t.theTurn.cta}
                 </span>
-                <span className="btn-arrow-box group-hover:bg-black/25 transition-colors">
-                  <ArrowUpRight className="w-4 h-4 text-white" />
+                <span className="btn-arrow-box">
+                  <ArrowUpRight className="h-4 w-4" />
                 </span>
               </a>
             </div>

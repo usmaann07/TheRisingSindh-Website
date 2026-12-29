@@ -1,0 +1,24 @@
+// Brand and contact settings in one place.
+export const BRAND_NAME = "Indus Vision 2050";
+
+// Still the previous domain. Change it here when the domain migration happens.
+export const SITE_URL = "https://www.therisingsindh.org";
+
+// Where each of the four parts is explained on the homepage
+export const engineAnchors: Record<string, string> = {
+  sme: "#business-growth",
+  incubator: "#innovation-lab",
+  academy: "#evening-academy",
+  bridge: "#global-bridge"
+};
+
+export const WHATSAPP_NUMBER = "923468204081";
+
+// The film in the hero. Set to null to show the "What we do" panel there instead.
+export const HERO_VIDEO: string | null = "/video/indus-vision-2050.mp4";
+// Without size or extension, see components/Picture.tsx
+export const HERO_VIDEO_POSTER = "/video/indus-vision-2050-poster";
+
+export function whatsAppUrl(message: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}

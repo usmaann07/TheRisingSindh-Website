@@ -1,5 +1,7 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+# Indus Vision 2050
+
 The active app root is this nested `sindh-culture-main` directory, where `package.json`, `app`, `components`, and `lib` live. Run npm commands from this directory rather than the outer wrapper folder.
 
 ## Getting Started

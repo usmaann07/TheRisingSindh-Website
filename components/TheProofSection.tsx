@@ -1,61 +1,66 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { useLanguage } from "@/lib/language-context";
+import { SectionHeader } from "@/components/SectionHeader";
+import { CountUp } from "@/components/CountUp";
+import { Picture } from "@/components/Picture";
 import { MobileCarousel } from "@/components/MobileCarousel";
 
 export function TheProofSection() {
   const { t } = useLanguage();
+  const { founderName, intro } = t.theProof;
+  const [introStart, introEnd] = intro.split(founderName);
+  // Isolated so the full stop stays with the Latin name in right-to-left text
+  const [investorStart, investorEnd] = t.theProof.investorTitle.split("Poulta Inc.");
 
   return (
-    <section id="the-proof" className="school-background school-background--pearl py-20 md:py-28 text-[#1c1917] border-b border-[#eae3db] overflow-hidden">
+    <section id="the-proof" className="section-surface section-surface--pearl py-20 md:py-28 text-stone-900 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          data-scroll-reveal
-          className="text-center max-w-4xl mx-auto mb-16"
-        >
-          <div className="flex items-center justify-center gap-2 text-[11px] font-semibold tracking-widest text-[#d97706] uppercase mb-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#d97706]" />
-            <span>{t.common.livingPrecedent}</span>
-          </div>
-          <h2 className="font-serif text-4xl sm:text-6xl font-normal text-stone-900 tracking-tight leading-[1.08]">
-            {t.theProof.title}
-          </h2>
-          <p className="mt-4 text-sm sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed">
-            {t.theProof.intro.includes("Ali Murtaza Solangi") ? (
+        <SectionHeader
+          eyebrow={t.theProof.badge}
+          title={t.theProof.title}
+          subtitle={
+            introEnd === undefined ? intro : (
               <>
-                {t.theProof.intro.split("Ali Murtaza Solangi")[0]}
-                <span className="inline-flex items-center px-2 py-0.5 mx-1 rounded-md bg-amber-100/90 text-amber-950 font-bold border border-amber-300 shadow-xs">
-                  Ali Murtaza Solangi
+                {introStart}
+                <span className="inline-flex items-center px-2 py-0.5 me-1 rounded-md bg-gold/25 text-stone-900 font-bold border border-gold/50 shadow-xs">
+                  {founderName}
                 </span>
-                {t.theProof.intro.split("Ali Murtaza Solangi")[1]}
+                {introEnd}
               </>
-            ) : (
-              t.theProof.intro
-            )}
-          </p>
-        </div>
+            )
+          }
+        />
 
         {/* Investor Precedent Strip */}
         <div
           data-scroll-reveal
-          data-scroll-delay="0.1"
-          className="sand-card p-8 sm:p-12 mb-16 max-w-4xl mx-auto text-center"
+          className="sand-card p-8 sm:p-12 mb-6 max-w-4xl mx-auto text-center"
         >
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#d97706]">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-gold-ink">
             {t.common.investorPrecedent}
           </span>
           <h3 className="font-serif text-3xl sm:text-4xl font-normal text-stone-900 mt-3 mb-3">
-            “{t.theProof.investorTitle}”
+            “{investorEnd === undefined ? investorStart : <>{investorStart}<bdi dir="ltr">Poulta Inc.</bdi>{investorEnd}</>}”
           </h3>
-          <p className="text-xs sm:text-sm text-stone-600 max-w-xl mx-auto leading-relaxed">
+          <p className="text-sm text-stone-600 max-w-xl mx-auto leading-relaxed">
             {t.theProof.investorDesc}
           </p>
         </div>
 
+        {/* Founder record in numbers */}
+        <div data-scroll-reveal data-scroll-stagger className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-16 max-w-4xl mx-auto">
+          {t.theProof.stats.map((stat) => (
+            <div key={stat.label} className="sand-card-inset p-5 text-center">
+              <p className="font-serif text-3xl font-normal text-gold-ink tracking-tight"><CountUp value={stat.number} /></p>
+              <div className="mt-1 text-sm text-stone-600">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+
         {/* Founder Story Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div
             data-scroll-reveal
             data-scroll-direction="left"
@@ -63,16 +68,18 @@ export function TheProofSection() {
           >
             <div className="sand-card overflow-hidden p-2">
               <div className="relative rounded-[18px] overflow-hidden">
-                <Image
-                  src="/images/founder-evidence.jpg"
-                  alt="Ali Murtaza Solangi presenting at National Technology Conference"
-                  width={700}
-                  height={520}
-                  className="w-full h-auto object-cover max-h-[460px]"
+                <Picture
+                  src="/images/founder-evidence"
+                  widths={[480, 986]}
+                  width={986}
+                  height={987}
+                  sizes="(min-width: 1024px) 38vw, 92vw"
+                  alt={`${founderName}, ${t.common.nationalStage}`}
+                  className="h-auto max-h-[460px] w-full object-cover"
                 />
                 <div className="absolute bottom-3 left-3 right-3 bg-stone-900/80 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/10 flex items-center justify-between text-white text-[11px]">
                   <span className="font-medium text-stone-200">{t.common.nationalStage}</span>
-                  <span className="text-[#d97706] font-semibold">{t.common.verifiedArchive}</span>
+                  <span className="text-gold-soft font-semibold">{t.common.verifiedArchive}</span>
                 </div>
               </div>
             </div>
@@ -81,14 +88,16 @@ export function TheProofSection() {
           <div
             data-scroll-reveal
             data-scroll-direction="right"
-            data-scroll-delay="0.15"
             className="lg:col-span-7 space-y-4"
           >
             <div className="sand-card p-8">
+              <span className="block mb-2 text-[11px] font-semibold uppercase tracking-wider text-gold-ink">
+                {t.common.livingPrecedent}
+              </span>
               <h3 className="font-serif text-2xl sm:text-3xl font-normal text-stone-900 leading-snug">
                 {t.theProof.whyItMatters.title}
               </h3>
-              <p className="mt-3 text-xs sm:text-sm text-stone-600 leading-relaxed">
+              <p className="mt-3 text-sm text-stone-600 leading-relaxed">
                 {t.theProof.whyItMatters.desc}
               </p>
             </div>
@@ -103,7 +112,7 @@ export function TheProofSection() {
                   key={idx}
                   className="sand-card-inset p-3.5 flex items-start gap-3 text-xs"
                 >
-                  <span className="px-2 py-0.5 rounded bg-amber-50 text-[#d97706] font-mono font-bold shrink-0">
+                  <span className="px-2 py-0.5 rounded bg-gold/15 text-gold-ink font-mono font-bold shrink-0">
                     {m.year}
                   </span>
                   <div>
@@ -116,26 +125,6 @@ export function TheProofSection() {
           </div>
         </div>
 
-        {/* Founder Quote Band */}
-        <div
-          data-scroll-reveal
-          className="sand-card p-8 sm:p-12 max-w-4xl mx-auto text-center border-2 border-amber-200/60 shadow-xl bg-gradient-to-b from-[#fdfbf9] to-[#f7f2ed]"
-        >
-          <p className="font-serif text-xl sm:text-2xl font-normal text-stone-900 leading-relaxed">
-            {t.theProof.founderQuote.quote}
-          </p>
-          <div className="mt-6 pt-5 border-t border-amber-200/50 flex flex-col items-center">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/15 via-amber-400/25 to-amber-500/15 border border-amber-400/50 shadow-xs mb-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#d97706] animate-pulse" />
-              <span className="font-serif text-lg sm:text-xl font-bold tracking-tight text-amber-950">
-                {t.theProof.founderQuote.name}
-              </span>
-            </div>
-            <div className="text-xs font-semibold tracking-wider uppercase text-[#d97706]">
-              {t.theProof.founderQuote.role}
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

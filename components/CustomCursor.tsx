@@ -1,84 +1,57 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import gsap from "gsap";
+
+const INTERACTIVE = "a, button, input, select, textarea, .sand-card, .sand-card-dark, .sand-card-inset";
 
 export function CustomCursor() {
-  const cursorRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (typeof window === "undefined" || window.matchMedia("(pointer: coarse)").matches) {
-      return;
-    }
-
-    const cursor = cursorRef.current;
+    const ring = ringRef.current;
     const dot = dotRef.current;
-    if (!cursor || !dot) return;
+    if (!ring || !dot || !window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
 
-    const onMouseMove = (e: MouseEvent) => {
-      gsap.to(cursor, {
-        x: e.clientX,
-        y: e.clientY,
-        duration: 0.22,
-        ease: "power2.out"
-      });
+    let x = 0, y = 0, ringX = 0, ringY = 0, frame = 0, visible = false;
 
-      gsap.to(dot, {
-        x: e.clientX,
-        y: e.clientY,
-        duration: 0.04,
-        ease: "none"
-      });
+    const draw = () => {
+      ringX += (x - ringX) * 0.28;
+      ringY += (y - ringY) * 0.28;
+      dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+      // Rests completely once the ring has caught up with the pointer.
+      frame = Math.abs(x - ringX) + Math.abs(y - ringY) > 0.2 ? requestAnimationFrame(draw) : 0;
     };
 
-    const onMouseEnterInteractive = () => {
-      gsap.to(cursor, {
-        scale: 1.4,
-        backgroundColor: "rgba(217, 119, 6, 0.12)",
-        borderColor: "rgba(217, 119, 6, 0.7)",
-        duration: 0.18
-      });
+    const onMove = (event: PointerEvent) => {
+      x = event.clientX;
+      y = event.clientY;
+      if (!visible) {
+        visible = true;
+        ringX = x;
+        ringY = y;
+        ring.dataset.visible = dot.dataset.visible = "";
+      }
+      if (!frame) frame = requestAnimationFrame(draw);
+    };
+    const onOver = (event: PointerEvent) => {
+      ring.toggleAttribute("data-active", (event.target as Element).closest?.(INTERACTIVE) !== null);
     };
 
-    const onMouseLeaveInteractive = () => {
-      gsap.to(cursor, {
-        scale: 1,
-        backgroundColor: "rgba(217, 119, 6, 0.03)",
-        borderColor: "rgba(217, 119, 6, 0.35)",
-        duration: 0.18
-      });
-    };
-
-    window.addEventListener("mousemove", onMouseMove);
-
-    const interactiveElements = document.querySelectorAll("button, a, input, select, .sand-card, .sand-card-dark, .sand-card-inset, .btn-amber-arrow");
-    interactiveElements.forEach((el) => {
-      el.addEventListener("mouseenter", onMouseEnterInteractive);
-      el.addEventListener("mouseleave", onMouseLeaveInteractive);
-    });
-
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerover", onOver, { passive: true });
     return () => {
-      window.removeEventListener("mousemove", onMouseMove);
-      interactiveElements.forEach((el) => {
-        el.removeEventListener("mouseenter", onMouseEnterInteractive);
-        el.removeEventListener("mouseleave", onMouseLeaveInteractive);
-      });
+      window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerover", onOver);
+      cancelAnimationFrame(frame);
     };
   }, []);
 
   return (
     <>
-      {/* Sleek, delicate compact outer ring */}
-      <div
-        ref={cursorRef}
-        className="fixed top-0 left-0 w-4.5 h-4.5 rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2 z-[9999] border border-[#d97706]/40 bg-[#d97706]/5 hidden md:block transition-colors"
-      />
-      {/* Crisp mini center dot */}
-      <div
-        ref={dotRef}
-        className="fixed top-0 left-0 w-1 h-1 rounded-full bg-[#d97706] pointer-events-none -translate-x-1/2 -translate-y-1/2 z-[10000] hidden md:block"
-      />
+      <div ref={ringRef} aria-hidden="true" className="cursor-layer z-[9999]"><span className="cursor-ring" /></div>
+      <div ref={dotRef} aria-hidden="true" className="cursor-layer z-[10000]"><span className="cursor-dot" /></div>
     </>
   );
 }

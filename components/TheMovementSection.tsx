@@ -1,33 +1,22 @@
 "use client";
 
 import React from "react";
-import { Sparkles, Heart, CheckCircle2, Film, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { Sparkles, Heart, CheckCircle2, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
+import { SectionHeader } from "@/components/SectionHeader";
 import { AjrakSeal } from "./AjrakPattern";
 
-interface TheMovementProps {
-  onOpenModal: (type: "campus-visit") => void;
-}
-
-export function TheMovementSection({ onOpenModal }: TheMovementProps) {
+export function TheMovementSection() {
   const { t } = useLanguage();
 
   return (
-    <section id="the-movement" className="school-background school-background--warm py-20 md:py-28 text-[#1c1917] border-b border-[#eae3db]">
+    <section id="the-movement" className="section-surface section-surface--warm py-20 md:py-28 text-stone-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div data-scroll-reveal className="text-center max-w-4xl mx-auto mb-16">
-          <div className="flex items-center justify-center gap-2 text-[11px] font-semibold tracking-widest text-[#d97706] uppercase mb-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#d97706]" />
-            <span>{t.theMovement.badge}</span>
-          </div>
-          <h2 className="font-serif text-4xl sm:text-6xl font-normal text-stone-900 tracking-tight leading-[1.08]">
-            {t.theMovement.title}
-          </h2>
-        </div>
+        <SectionHeader eyebrow={t.theMovement.badge} title={t.theMovement.title} />
 
         {/* 3 Core Manifestos */}
-        <div data-scroll-reveal data-scroll-stagger="0.1" className="space-y-6 max-w-4xl mx-auto mb-16">
+        <div data-scroll-reveal data-scroll-stagger className="space-y-6 max-w-4xl mx-auto mb-16">
           {/* 1: The Inheritance */}
           <div className="sand-card p-8 sm:p-10">
             <div className="flex items-center gap-3 mb-3">
@@ -36,33 +25,33 @@ export function TheMovementSection({ onOpenModal }: TheMovementProps) {
                 {t.theMovement.inheritance.title}
               </h3>
             </div>
-            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed font-normal">
+            <p className="text-sm text-stone-600 leading-relaxed font-normal">
               {t.theMovement.inheritance.desc}
             </p>
           </div>
 
           {/* 2: The Global Village */}
           <div className="sand-card p-8 sm:p-10">
-            <div className="flex items-center gap-3 mb-3 text-[#d97706]">
-              <Sparkles className="w-5 h-5 text-[#d97706]" />
+            <div className="flex items-center gap-3 mb-3 text-gold-ink">
+              <Sparkles className="w-5 h-5 text-gold-ink" />
               <h3 className="font-serif text-2xl font-normal text-stone-900">
                 {t.theMovement.globalVillage.title}
               </h3>
             </div>
-            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed font-normal">
+            <p className="text-sm text-stone-600 leading-relaxed font-normal">
               {t.theMovement.globalVillage.desc}
             </p>
           </div>
 
           {/* 3: Build Here, Stay Here */}
-          <div className="sand-card p-8 sm:p-10 border-s-4 border-s-[#d97706]">
-            <div className="flex items-center gap-3 mb-3 text-[#d97706]">
-              <Heart className="w-5 h-5 text-[#d97706]" />
+          <div className="sand-card p-8 sm:p-10 border-s-4 border-s-gold">
+            <div className="flex items-center gap-3 mb-3 text-gold-ink">
+              <Heart className="w-5 h-5 text-gold-ink" />
               <h3 className="font-serif text-2xl font-normal text-stone-900">
                 {t.theMovement.buildHere.title}
               </h3>
             </div>
-            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed font-normal">
+            <p className="text-sm text-stone-600 leading-relaxed font-normal">
               {t.theMovement.buildHere.desc}
             </p>
           </div>
@@ -74,7 +63,7 @@ export function TheMovementSection({ onOpenModal }: TheMovementProps) {
             <h3 className="font-serif text-2xl sm:text-3xl font-normal text-stone-900">
               {t.theMovement.tenYearPicture.title}
             </h3>
-            <p className="text-xs text-[#d97706] font-semibold mt-1">
+            <p className="text-xs text-gold-ink font-semibold mt-1">
               {t.theMovement.tenYearPicture.desc}
             </p>
           </div>
@@ -83,20 +72,14 @@ export function TheMovementSection({ onOpenModal }: TheMovementProps) {
             {t.theMovement.tenYearPicture.points.map((point, idx) => (
               <div
                 key={idx}
-                className="sand-card-inset p-3.5 flex items-start gap-2.5 text-xs text-stone-700"
+                className="sand-card-inset p-3.5 flex items-start gap-2.5 text-sm text-stone-700 md:last:odd:col-span-2"
               >
-                <CheckCircle2 className="w-4 h-4 text-[#d97706] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-gold-ink shrink-0 mt-0.5" />
                 <span>{point}</span>
               </div>
             ))}
           </div>
 
-          <div className="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
-            <div className="flex items-center gap-2">
-              <Film className="w-4 h-4 text-[#d97706]" />
-              <span>{t.common.positiveSindhDocNote}</span>
-            </div>
-          </div>
         </div>
 
         {/* Invitation CTA */}
@@ -104,17 +87,12 @@ export function TheMovementSection({ onOpenModal }: TheMovementProps) {
           <p className="font-serif text-xl sm:text-2xl font-normal text-stone-900 mb-6 leading-relaxed">
             “{t.theMovement.invitation}”
           </p>
-          <button
-            onClick={() => onOpenModal("campus-visit")}
-            className="btn-amber-arrow cursor-pointer group"
-          >
-            <span className="btn-text">
-              {t.common.joinTheMovementCta}
+          <Link href="/be-our-partner/" className="btn-amber-arrow">
+            <span className="btn-text">{t.common.joinTheMovementCta}</span>
+            <span className="btn-arrow-box">
+              <ArrowUpRight className="h-4 w-4" />
             </span>
-            <span className="btn-arrow-box group-hover:bg-black/25 transition-colors">
-              <ArrowUpRight className="w-4 h-4 text-white" />
-            </span>
-          </button>
+          </Link>
         </div>
       </div>
     </section>

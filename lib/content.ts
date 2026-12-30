@@ -12,7 +12,6 @@ const en = {
     menu: "Menu",
     challenge: "Challenge",
     model: "Our model",
-    proof: "Proof",
     vision: "Vision",
     partners: "Partners",
     partnerWithUs: "Partner with us"
@@ -76,24 +75,6 @@ const en = {
     link: {
       title: "Each vertical feeds the other",
       text: "Local businesses give student startups real problems and first customers. Startups give those businesses the technology to grow."
-    }
-  },
-  proof: {
-    title: "It has been done from Sehwan",
-    founderName: "Ali Murtaza Solangi",
-    text: "Our founder, Ali Murtaza Solangi, built his startup Poulta in Sehwan and took it to the world. Indus Vision 2050 opens that path to others.",
-    results: [
-      { result: "Winner", detail: "NUST Global Acceleration Program" },
-      { result: "3rd", detail: "among 30 countries in Silicon Valley" },
-      { result: "20+", detail: "countries served by his startup" }
-    ],
-    active: {
-      title: "Already active, open for more",
-      places: [
-        { place: "Sehwan", status: "Our own team on the ground" },
-        { place: "Mirpurkhas Public School", status: "Learning through real projects" },
-        { place: "Your district", status: "Open for partnership" }
-      ]
     }
   },
   vision: {
@@ -185,7 +166,7 @@ const en = {
     whatsApp: "Message us on WhatsApp"
   },
   footer: {
-    line: "Indus Vision 2050. From the Indus to the Future. Sehwan Sharif, Sindh, Pakistan.",
+    line: "Indus Vision 2050. From the Indus to the Future. Sindh, Pakistan.",
     note: "Loan and investment decisions rest with lenders and investors. Indus Vision 2050 does not hold loan funds."
   }
 };

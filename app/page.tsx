@@ -3,7 +3,6 @@ import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { ChallengeSection } from "@/components/ChallengeSection";
 import { ModelSection } from "@/components/ModelSection";
-import { ProofSection } from "@/components/ProofSection";
 import { VisionSection } from "@/components/VisionSection";
 import { PartnersSection } from "@/components/PartnersSection";
 import { Footer } from "@/components/Footer";
@@ -19,7 +18,6 @@ export default function Home() {
         <HeroSection />
         <ChallengeSection />
         <ModelSection />
-        <ProofSection />
         <VisionSection />
         <PartnersSection />
       </main>

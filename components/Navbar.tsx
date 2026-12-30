@@ -8,7 +8,7 @@ import { Language, contentMap } from "@/lib/content";
 import { BRAND_NAME } from "@/lib/site";
 import { Logo } from "@/components/Picture";
 
-const trackedSectionIds = ["home", "challenge", "our-model", "proof", "vision", "partners"];
+const trackedSectionIds = ["home", "challenge", "our-model", "vision", "partners"];
 
 const allLanguages: { code: Language; label: string; title: string }[] = [
   { code: "sd", label: "سنڌي", title: "سنڌي ٻولي" },
@@ -98,7 +98,6 @@ export function Navbar() {
   const sectionLinks = [
     { id: "challenge", label: t.nav.challenge },
     { id: "our-model", label: t.nav.model },
-    { id: "proof", label: t.nav.proof },
     { id: "vision", label: t.nav.vision },
     { id: "partners", label: t.nav.partners }
   ];

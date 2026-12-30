@@ -83,13 +83,12 @@ export default function RootLayout({
     description,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Sehwan Sharif",
       addressRegion: "Sindh",
       addressCountry: "Pakistan"
     },
     founder: {
       "@type": "Person",
-      name: contentMap.en.proof.founderName
+      name: "Ali Murtaza Solangi"
     }
   };
 

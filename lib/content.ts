@@ -14,6 +14,7 @@ const en = {
     model: "Our model",
     vision: "Vision",
     partners: "Partners",
+    register: "Register",
     partnerWithUs: "Partner with us"
   },
   hero: {
@@ -21,6 +22,7 @@ const en = {
     highlight: "for the AI economy",
     text: "We turn students into startup founders and small businesses into lasting brands, together with universities, government, development partners and the diaspora.",
     watchFilm: "Watch the film",
+    event: "Launch conference, 16 January 2027",
     river: {
       sources: ["Students and graduates", "Small businesses"],
       mouth: "Startups and brands for the world"

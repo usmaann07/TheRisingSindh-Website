@@ -569,6 +569,65 @@ html[data-motion] [data-scroll-stagger][data-revealed] > .reveal-heading {
   }
 }
 
+/* Registration form */
+.form-field,
+.form-other {
+  width: 100%;
+  border: 1px solid rgb(15 48 60 / 28%);
+  border-radius: 12px;
+  background: #fff;
+  padding: 0.75rem 1rem;
+  /* Below 16px, phones zoom in when a field is tapped */
+  font-size: max(1rem, 16px);
+  transition: border-color 200ms ease;
+}
+
+.form-field[aria-invalid] {
+  border-color: #b91c1c;
+}
+
+.form-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid rgb(15 48 60 / 16%);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 70%);
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+label.form-choice {
+  cursor: pointer;
+}
+
+.form-choice :is([type="radio"], [type="checkbox"]) {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  accent-color: var(--teal);
+}
+
+.form-choice:hover {
+  border-color: rgb(187 135 38 / 60%);
+}
+
+.form-choice[data-invalid] {
+  border-color: rgb(185 28 28 / 55%);
+}
+
+.form-choice:has(:checked) {
+  border-color: var(--color-gold);
+  background: rgb(246 206 124 / 22%);
+}
+
+.form-other {
+  min-width: 0;
+  padding-block: 0.4rem;
+}
+
 @media (max-width: 1023px) {
   html {
     scroll-padding-top: 5.5rem;

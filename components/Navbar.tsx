@@ -2,10 +2,12 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { Language, contentMap } from "@/lib/content";
 import { BRAND_NAME } from "@/lib/site";
+import { REGISTRATION_PATH } from "@/lib/registration";
 import { Logo } from "@/components/Picture";
 
 const trackedSectionIds = ["home", "challenge", "our-model", "vision", "partners"];
@@ -72,6 +74,7 @@ function useActiveSection() {
 export function Navbar() {
   const { t } = useLanguage();
   const activeSection = useActiveSection();
+  const onRegisterPage = usePathname().startsWith(REGISTRATION_PATH);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -119,6 +122,9 @@ export function Navbar() {
               {label}
             </Link>
           ))}
+          <Link href={REGISTRATION_PATH} aria-current={onRegisterPage ? "page" : undefined} className={`${desktopLink} ${onRegisterPage ? "text-gold-soft" : "text-stone-200"}`}>
+            {t.nav.register}
+          </Link>
         </nav>
 
         <div className="flex shrink-0 items-center gap-2 2xl:gap-3">
@@ -153,6 +159,9 @@ export function Navbar() {
             {label}
           </Link>
         ))}
+        <Link href={REGISTRATION_PATH} onClick={closeMenu} aria-current={onRegisterPage ? "page" : undefined} className={`${mobileLink} ${linkState(onRegisterPage)}`}>
+          {t.nav.register}
+        </Link>
         <div className="mt-3 border-t border-white/10 pt-4 text-sm">
           <Link href="/#partners" onClick={closeMenu} className="press flex min-h-12 items-center justify-center gap-1.5 rounded-full bg-cta px-2 text-center font-semibold text-cta-ink">
             {t.nav.partnerWithUs}

@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useRef } from "react";
-import { ArrowUpRight, Play } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, CalendarDays, Play } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { HERO_VIDEO, HERO_VIDEO_POSTER } from "@/lib/site";
+import { REGISTRATION_PATH } from "@/lib/registration";
 import { HeroVideo, HeroVideoHandle } from "@/components/HeroVideo";
 
 // Two streams join and flow on as one river
@@ -37,6 +39,14 @@ export function HeroSection() {
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
             <div className="min-w-0">
+              <Link href={REGISTRATION_PATH} className="hero-entrance press mb-7 inline-flex items-center gap-2.5 rounded-full border border-gold-soft/40 bg-white/5 px-4 py-2 text-sm text-stone-200 hover:border-gold-soft hover:bg-white/10">
+                <CalendarDays aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-soft" />
+                {t.hero.event}
+                <span className="inline-flex items-center gap-1 font-semibold text-gold-soft">
+                  {t.nav.register}
+                  <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                </span>
+              </Link>
               <h1 className="font-serif text-5xl font-normal leading-[1.02] tracking-tight text-white sm:text-7xl lg:text-[clamp(4.25rem,6.2vw,6.75rem)]">
                 <span className="hero-entrance hero-line block">{t.hero.title} </span>
                 <span className="hero-entrance hero-line block text-gold-soft [--d:100ms]">{t.hero.highlight}</span>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { Language, SiteContent, contentMap } from "./content";
 
 const LANGUAGE_STORAGE_KEY = "indus_vision_lang";
@@ -59,6 +60,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     getServerLanguageSnapshot
   );
 
+  const isHome = usePathname() === "/";
+
   const setLanguage = (lang: Language) => {
     if (typeof window !== "undefined") {
       currentLanguage = lang;
@@ -72,6 +75,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     document.documentElement.dir = language === "sd" || language === "ur" ? "rtl" : "ltr";
     document.documentElement.lang = language;
+    // Other pages keep the title and description they set themselves.
+    if (!isHome) return;
     const copy = contentMap[language] ?? contentMap.en;
     const title = copy.meta.title;
     const description = copy.hero.text;
@@ -86,7 +91,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     const observer = new MutationObserver(applyMetadata);
     observer.observe(document.head, { childList: true, subtree: true, characterData: true });
     return () => observer.disconnect();
-  }, [language]);
+  }, [language, isHome]);
 
   const isRTL = language === "sd" || language === "ur";
   const t = contentMap[language] ?? contentMap.en;
